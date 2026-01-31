@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Solutions Kenya - Solar & Capacitor Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #f39c12;
+            --secondary-color: #2c3e50;
+            --accent-color: #16a085;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --solar-yellow: #FFD700;
+            --solar-orange: #FF8C00;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--solar-yellow);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--solar-yellow);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--solar-yellow);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Problem Section */
+        .problem-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .stat-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        /* Solar Solution */
+        .solar-solution {
+            background-color: #fef9e7;
+        }
+        
+        .solution-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .solution-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .solution-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .solution-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .solar-diagram {
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .diagram-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .diagram-component {
+            text-align: center;
+            padding: 15px;
+            margin: 10px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .diagram-component i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .diagram-arrow {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        /* Capacitor Section */
+        .capacitor-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .capacitor-info {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .capacitor-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .capacitor-visual {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .capacitor-diagram {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(90deg, #f8f9fa 0%, var(--accent-color) 50%, #f8f9fa 100%);
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .capacitor-plate {
+            position: absolute;
+            width: 80%;
+            height: 30px;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+            left: 10%;
+        }
+        
+        .top-plate {
+            top: 30px;
+        }
+        
+        .bottom-plate {
+            bottom: 30px;
+        }
+        
+        .energy-flow {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(90deg, transparent 0%, var(--solar-yellow) 50%, transparent 100%);
+            top: 50%;
+            transform: translateY(-50%);
+            animation: energyFlow 3s infinite linear;
+        }
+        
+        @keyframes energyFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Implementation */
+        .implementation-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .step {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+            padding-left: 80px;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Benefits */
+        .benefits {
+            background-color: #fef9e7;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        /* Call to Action */
+        .cta {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #1a252f 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--solar-yellow);
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta .btn {
+            background-color: var(--primary-color);
+            font-size: 1.1rem;
+            padding: 15px 40px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--solar-yellow);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: var(--solar-yellow);
+            font-size: 1.2rem;
+        }
+        
+        .contact-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-list i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .capacitor-info {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--secondary-color);
+                text-align: center;
+                transition: left 0.3s;
+                padding: 20px 0;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .step {
+                padding-left: 30px;
+                padding-top: 70px;
+            }
+            
+            .step-number {
+                left: 50%;
+                transform: translateX(-50%);
+                top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><i class="fas fa-solar-panel"></i> KenyaPowerSolutions</a>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#problem">The Problem</a></li>
+                    <li><a href="#solar">Solar Solution</a></li>
+                    <li><a href="#capacitors">Capacitors</a></li>
+                    <li><a href="#implementation">Implementation</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Solving Kenya's Power Shortages</h1>
+            <p>A sustainable solution using solar panels and capacitor energy storage to provide reliable electricity across Kenya, reducing blackouts and promoting economic growth.</p>
+            <a href="#solar" class="btn">Explore the Solution</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="container">
+            <h2 class="section-title">The Power Crisis in Kenya</h2>
+            <div class="problem-content">
+                <p>Kenya faces significant power shortages despite having abundant renewable energy potential. Regular blackouts and load shedding affect homes, businesses, and industries, hindering economic development and quality of life.</p>
+                <p>Key challenges include:</p>
+                <ul style="margin: 20px 0 20px 30px;">
+                    <li>Overreliance on hydroelectric power which is vulnerable to droughts</li>
+                    <li>Inadequate energy storage solutions for intermittent renewable sources</li>
+                    <li>High transmission losses in the grid network</li>
+                    <li>Limited access to reliable electricity in rural areas</li>
+                </ul>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-bolt"></i>
+                    <div class="stat-number">43%</div>
+                    <p>Of Kenyans lack reliable electricity access</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-industry"></i>
+                    <div class="stat-number">6-8 Hours</div>
+                    <p>Average daily blackouts in some regions</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-sun"></i>
+                    <div class="stat-number">4-6 kWh/m²</div>
+                    <p>Daily solar radiation available in Kenya</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="stat-number">15%</div>
+                    <p>Annual growth in electricity demand</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar Solution Section -->
+    <section id="solar" class="solar-solution">
+        <div class="container">
+            <h2 class="section-title">Solar Panel Solution</h2>
+            <div class="solution-container">
+                <div class="solution-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Abundant Solar Resource</h3>
+                    <p>Kenya receives 4-6 kWh/m² of solar radiation daily, making it one of the best locations for solar energy generation in the world. This free, clean energy source can power the entire country.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-solar-panel"></i>
+                    <h3>Decentralized Power Generation</h3>
+                    <p>Solar panels can be installed on rooftops, in communities, and as solar farms, reducing transmission losses and providing electricity directly to where it's needed most.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Low Maintenance Technology</h3>
+                    <p>Modern solar panels require minimal maintenance and have lifespans of 25+ years. With no moving parts, they're ideal for Kenya's diverse climate conditions.</p>
+                </div>
+            </div>
+            
+            <div class="solar-diagram">
+                <h3 style="text-align: center; margin-bottom: 20px;">How Solar Power Works</h3>
+                <div class="diagram-container">
+                    <div class="diagram-component">
+                        <i class="fas fa-sun"></i>
+                        <p>Sunlight</p>
+                    </div>
+                    <div class="diagram-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="diagram-component">
+                        <i class="fas fa-solar-panel"></i>
+                        <p>Solar Panels</p>
+                    </div>
+                    <div class="diagram-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="diagram-component">
+                        <i class="fas fa-bolt"></i>
+                        <p>DC Electricity</p>
+                    </div>
+                    <div class="diagram-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="diagram-component">
+                        <i class="fas fa-exchange-alt"></i>
+                        <p>Inverter</p>
+                    </div>
+                    <div class="diagram-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="diagram-component">
+                        <i class="fas fa-home"></i>
+                        <p>AC Power for Homes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capacitor Section -->
+    <section id="capacitors">
+        <div class="container">
+            <h2 class="section-title">Capacitor Energy Storage</h2>
+            <div class="capacitor-content">
+                <div class="capacitor-info">
+                    <div class="capacitor-text">
+                        <h3>Why Capacitors for Energy Storage?</h3>
+                        <p>While batteries are common for energy storage, capacitors offer significant advantages for Kenya's power needs:</p>
+                        <ul style="margin: 20px 0 20px 30px;">
+                            <li><strong>Rapid Charge/Discharge:</strong> Capacitors can store and release energy much faster than batteries</li>
+                            <li><strong>Longer Lifespan:</strong> Capacitors can handle hundreds of thousands of charge cycles without degradation</li>
+                            <li><strong>Lower Maintenance:</strong> No chemicals or moving parts that require regular replacement</li>
+                            <li><strong>Better for Peak Demand:</strong> Ideal for handling sudden power surges and short-term storage needs</li>
+                            <li><strong>Environmental Safety:</strong> No toxic materials that could harm the environment</li>
+                        </ul>
+                        <p>By constructing large-scale capacitor banks, Kenya can store excess solar energy during the day and release it during peak evening hours, effectively solving the intermittency problem of solar power.</p>
+                    </div>
+                    <div class="capacitor-visual">
+                        <h4>Capacitor Energy Storage System</h4>
+                        <div class="capacitor-diagram">
+                            <div class="capacitor-plate top-plate"></div>
+                            <div class="energy-flow"></div>
+                            <div class="capacitor-plate bottom-plate"></div>
+                        </div>
+                        <p>Energy stored between plates for rapid discharge when needed</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px;">Capacitor Construction for Large-Scale Storage</h3>
+                <p>Constructing capacitor banks for grid-scale storage involves:</p>
+                <div class="solution-container" style="margin-top: 30px;">
+                    <div class="solution-card">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>Multi-Layer Design</h3>
+                        <p>Stacking capacitor cells in series and parallel configurations to achieve required voltage and capacitance levels for grid storage.</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <h3>Heat Management</h3>
+                        <p>Implementing cooling systems to manage heat generated during rapid charge/discharge cycles, ensuring efficiency and longevity.</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-microchip"></i>
+                        <h3>Smart Control Systems</h3>
+                        <p>Using advanced electronics to manage charge/discharge cycles, balance loads, and integrate with the existing power grid.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Section -->
+    <section id="implementation">
+        <div class="container">
+            <h2 class="section-title">Implementation Strategy</h2>
+            <div class="implementation-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Assessment & Planning</h3>
+                    <p>Conduct a nationwide assessment of solar potential and energy needs. Identify optimal locations for solar farms and capacitor storage facilities.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Pilot Projects</h3>
+                    <p>Launch pilot projects in selected counties to test the integration of solar panels with capacitor storage systems, focusing on both urban and rural areas.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Local Manufacturing</h3>
+                    <p>Establish local manufacturing facilities for solar panels and capacitors to reduce costs, create jobs, and build technical expertise within Kenya.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Grid Integration</h3>
+                    <p>Integrate solar-capacitor systems with the national grid, implementing smart grid technology to manage energy flow and storage effectively.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Community Training</h3>
+                    <p>Train local technicians and engineers in installation, maintenance, and repair of solar and capacitor systems, creating sustainable local employment.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>Policy & Incentives</h3>
+                    <p>Develop government policies and incentives to encourage adoption, including tax breaks, subsidies, and favorable regulations for renewable energy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2 class="section-title">Benefits for Kenya</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Reliable Power Supply</h3>
+                    <p>Eliminate blackouts and load shedding with consistent, reliable electricity 24/7, supporting economic growth and improving quality of life.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Environmental Protection</h3>
+                    <p>Reduce reliance on fossil fuels and decrease carbon emissions, helping Kenya meet its climate commitments while preserving natural resources.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Job Creation</h3>
+                    <p>Create thousands of jobs in manufacturing, installation, maintenance, and technical support for the solar and capacitor industry.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Economic Savings</h3>
+                    <p>Reduce foreign exchange spent on imported fossil fuels and lower electricity costs for consumers and businesses over the long term.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Educational Opportunities</h3>
+                    <p>Develop technical expertise in renewable energy, positioning Kenya as a leader in solar and energy storage technology in Africa.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Industrial Growth</h3>
+                    <p>Provide reliable power for industries, encouraging investment and enabling 24/7 manufacturing operations without interruption.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Power Kenya's Future with Solar & Capacitors</h2>
+            <p>Join the movement to solve Kenya's power shortages through sustainable, innovative technology that benefits everyone.</p>
+            <a href="#contact" class="btn">Support This Initiative</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="#" class="footer-logo"><i class="fas fa-solar-panel"></i> KenyaPowerSolutions</a>
+                    <p>Providing sustainable energy solutions to power Kenya's future through solar technology and advanced energy storage.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#problem" style="color: white; text-decoration: none;">The Problem</a></li>
+                        <li><a href="#solar" style="color: white; text-decoration: none;">Solar Solution</a></li>
+                        <li><a href="#capacitors" style="color: white; text-decoration: none;">Capacitors</a></li>
+                        <li><a href="#implementation" style="color: white; text-decoration: none;">Implementation</a></li>
+                        <li><a href="#benefits" style="color: white; text-decoration: none;">Benefits</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <ul class="contact-list" style="list-style: none;">
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@kenyapowersolutions.co.ke</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Kenya Power Solutions. All rights reserved. | Solving Kenya's Power Crisis with Solar & Capacitor Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate stats counter
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if(current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.round(current) + (stat.textContent.includes('%') ? '%' : '');
+                }, 30);
+            });
+        }
+        
+        // Trigger stats animation when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        const problemSection = document.getElementById('problem');
+        if(problemSection) {
+            observer.observe(problemSection);
+        }
+        
+        // Simple form submission (in a real implementation, this would connect to a backend)
+        document.addEventListener('DOMContentLoaded', function() {
+            const supportBtn = document.querySelector('.cta .btn');
+            if(supportBtn) {
+                supportBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your interest in supporting Kenya\'s power solution initiative! In a real implementation, this would redirect to a support form or contact page.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
